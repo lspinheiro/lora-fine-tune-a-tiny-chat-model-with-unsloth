@@ -82,8 +82,36 @@ def trainable_fraction(trainable_count, total_count):
         return 0.0
     return trainable_count / total_count
 
-# Step 9 - build_instruction_examples (not yet solved)
-# TODO: implement
+# Step 9 - build_instruction_examples
+def build_instruction_examples():
+    """Return a small list of {'instruction', 'response'} dicts for SFT."""
+    # TODO: return a tiny hand-written list of instruction/response example dicts.
+    return [
+        {
+            "instruction": "Say hello in one short sentence.",
+            "response": "Hello! How can I help you today?",
+        },
+        {
+            "instruction": "What is the capital of France?",
+            "response": "The capital of France is Paris.",
+        },
+        {
+            "instruction": "Explain what LoRA does in one sentence.",
+            "response": "LoRA freezes base model weights and trains small low-rank adapter matrices for efficient fine-tuning.",
+        },
+        {
+            "instruction": "Convert 0 degrees Celsius to Fahrenheit.",
+            "response": "0 degrees Celsius is 32 degrees Fahrenheit.",
+        },
+        {
+            "instruction": "Name three primary colors.",
+            "response": "Red, blue, and yellow are the three primary colors.",
+        },
+        {
+            "instruction": "Write a haiku about coding.",
+            "response": "Lines of quiet light,\nBugs fade as tests turn to green,\nLogic flows at dawn.",
+        },
+    ]
 
 # Step 10 - format_instruction_example (not yet solved)
 # TODO: implement
