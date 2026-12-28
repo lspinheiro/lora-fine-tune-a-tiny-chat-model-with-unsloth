@@ -27,8 +27,17 @@ def count_total_parameters(model):
     # TODO: sum p.numel() over every parameter tensor in the module
     return sum(p.numel() for p in model.parameters())
 
-# Step 3 - is_model_4bit_quantized (not yet solved)
-# TODO: implement
+# Step 3 - is_model_4bit_quantized
+def is_model_4bit_quantized(model):
+    """Return True if any submodule of `model` is a bitsandbytes 4-bit linear layer."""
+    # TODO: walk the model's submodules and check for a bitsandbytes Linear4bit instance
+    if getattr(model, "is_loaded_in_4bit", False):
+        return True
+    config = getattr(model, "config", None)
+    quant_config = getattr(config, "quantization_config", None) if config is not None else None
+    if quant_config is not None:
+        return bool(getattr(quant_config, "load_in_4bit", False))
+    return False
 
 # Step 4 - ensure_pad_token (not yet solved)
 # TODO: implement
